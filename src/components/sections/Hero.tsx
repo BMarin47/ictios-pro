@@ -40,12 +40,14 @@ export function Hero() {
     <section
       id="hero"
       aria-labelledby="hero-title"
-      className="on-dark relative isolate overflow-hidden bg-brand-950 text-white"
+      className="on-dark relative isolate overflow-hidden bg-brand-950 pt-[var(--header-h)] text-white md:pt-0"
       onMouseEnter={() => setHovering(true)}
       onMouseLeave={() => setHovering(false)}
     >
       {/* Fotografías (sólo la primera es prioritaria; el resto se carga diferido) */}
-      <div className="absolute inset-0 -z-10">
+      {/* Móvil: la foto se muestra completa (proporción original) bajo el header y el texto va debajo, sobre fondo sólido.
+          Escritorio (md+): foto a pantalla completa detrás del texto. */}
+      <div className="relative aspect-[1024/424] w-full md:absolute md:inset-0 md:-z-10 md:aspect-auto">
         {HERO_SLIDES.map((s, i) => (
           <Image
             key={s.image}
@@ -63,11 +65,12 @@ export function Hero() {
           />
         ))}
         {/* Overlay azul profundo: garantiza contraste AA del texto sobre cualquier foto */}
-        <div className="absolute inset-0 bg-gradient-to-r from-brand-950/95 via-brand-950/80 to-brand-950/35" />
-        <div className="absolute inset-0 bg-gradient-to-t from-brand-950/90 via-transparent to-brand-950/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-brand-950/70 via-transparent to-transparent md:hidden" />
+        <div className="absolute inset-0 hidden bg-gradient-to-r from-brand-950/95 via-brand-950/80 to-brand-950/35 md:block" />
+        <div className="absolute inset-0 hidden bg-gradient-to-t from-brand-950/90 via-transparent to-brand-950/40 md:block" />
       </div>
 
-      <div className="page-container flex min-h-[calc(100svh-0px)] flex-col justify-center pt-[calc(var(--header-h)+3rem)] pb-16 md:min-h-[44rem]">
+      <div className="page-container flex flex-col justify-center pt-8 pb-12 md:min-h-[44rem] md:pt-[calc(var(--header-h)+3rem)] md:pb-16">
         <p className="eyebrow">Relevamiento de fauna acuática &amp; monitoreo de biodiversidad</p>
 
         <h1
@@ -93,7 +96,7 @@ export function Hero() {
         </div>
 
         {/* Mensaje de la fotografía actual */}
-        <div className="mt-12 max-w-xl rounded-xl border border-white/15 bg-brand-950/70 p-5 backdrop-blur-sm">
+        <div className="mt-10 max-w-xl rounded-xl md:mt-12 border border-white/15 bg-brand-950/70 p-5 backdrop-blur-sm">
           <div aria-live={auto ? "off" : "polite"}>
             <span className="badge !border-aqua-400/40 !bg-aqua-600/20 !text-aqua-300">{slide.badge}</span>
             <p className="mt-3 font-display text-xl font-bold">&ldquo;{slide.title}&rdquo;</p>
