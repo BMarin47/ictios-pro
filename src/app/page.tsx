@@ -1,29 +1,31 @@
-import { Navbar } from "@/components/Navbar";
-import { Hero } from "@/components/Hero";
-import { NuestrosNumeros } from "@/components/NuestrosNumeros";
-import { BentoGrid } from "@/components/BentoGrid";
-import { MainServices } from "@/components/MainServices";
-import { Team } from "@/components/Team";
-import { Antecedents } from "@/components/Antecedents";
-import { ClientsSection } from "@/components/ClientsSection";
-import { ContactSection } from "@/components/ContactSection";
-import { Footer } from "@/components/Footer";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
+import { WhatsAppFab } from "@/components/layout/WhatsAppFab";
+import { Hero } from "@/components/sections/Hero";
+import { Stats } from "@/components/sections/Stats";
+import { WhyUs } from "@/components/sections/WhyUs";
+import { Services } from "@/components/sections/Services";
+import { Team } from "@/components/sections/Team";
+import { Certifications } from "@/components/sections/Certifications";
+import { Clients } from "@/components/sections/Clients";
+import { Contact } from "@/components/sections/Contact";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-black text-white selection:bg-white/20 selection:text-white flex flex-col">
+    <>
       <Navbar />
-      <main className="flex-1">
+      <main id="contenido">
         <Hero />
-        <NuestrosNumeros />
-        <BentoGrid />
-        <MainServices />
+        <Stats />
+        <WhyUs />
+        <Services />
         <Team />
-        <Antecedents />
-        <ClientsSection />
-        <ContactSection />
+        <Certifications />
+        <Clients />
+        <Contact />
       </main>
       <Footer />
-    </div>
+      <WhatsAppFab />
+    </>
   );
 }

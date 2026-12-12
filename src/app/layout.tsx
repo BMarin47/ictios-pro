@@ -1,25 +1,32 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+import { CONTACT_INFO, SITE_URL } from "@/data/site";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
+  display: "swap",
 });
+
+const TITLE = "Ictios | Consultoría Ambiental y Estudios Ictícolas";
+const DESCRIPTION =
+  "Consultora ambiental de San Rafael, Mendoza, especializada en relevamiento de fauna acuática, estudios ictícolas, líneas de base, monitoreo de biodiversidad y batimetrías para proyectos de alta complejidad.";
+const OG_IMAGE = "/images/hero-1-motorhome.jpg";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ictios-pro.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Ictios | Consultoría Ambiental y Estudios Ictícolas",
+    default: TITLE,
     template: "%s | Ictios",
   },
-  description:
-    "Consultora ambiental especializada en relevamiento de fauna acuática, estudios ictícolas, líneas de base y monitoreo de biodiversidad para proyectos de alta complejidad.",
+  description: DESCRIPTION,
   keywords: [
     "consultoría ambiental",
     "estudios ictícolas",
@@ -32,40 +39,34 @@ export const metadata: Metadata = {
     "líneas de base",
     "limnología",
     "estudios batimétricos",
+    "San Rafael Mendoza",
     "ictios consultora ambiental",
-    "argentina",
   ],
-  authors: [{ name: "Ictios S.A." }],
-  creator: "Ictios S.A.",
-  publisher: "Ictios S.A.",
-  formatDetection: {
-    email: false,
-    address: false,
-    telephone: false,
-  },
+  authors: [{ name: CONTACT_INFO.shortName }],
+  creator: CONTACT_INFO.shortName,
+  publisher: CONTACT_INFO.shortName,
+  formatDetection: { email: false, address: false, telephone: false },
   openGraph: {
     type: "website",
     locale: "es_AR",
-    url: "https://ictios-pro.vercel.app",
-    siteName: "Ictios - Consultoría Ambiental y Estudios Ictícolas",
-    title: "Ictios | Consultoría Ambiental y Estudios Ictícolas",
-    description:
-      "Consultora ambiental especializada en relevamiento de fauna acuática, estudios ictícolas, líneas de base y monitoreo de biodiversidad para proyectos de alta complejidad.",
+    url: SITE_URL,
+    siteName: "Ictios S.A. Consultora Ambiental",
+    title: TITLE,
+    description: DESCRIPTION,
     images: [
       {
-        url: "/images/hero-1-motorhome.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Ictios Consultora Ambiental y Estudios Ictícolas",
+        url: OG_IMAGE,
+        width: 1024,
+        height: 424,
+        alt: "Motorhome y embarcación de Ictios junto a un embalse",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ictios | Consultoría Ambiental y Estudios Ictícolas",
-    description:
-      "Consultora ambiental especializada en relevamiento de fauna acuática, estudios ictícolas, líneas de base y monitoreo de biodiversidad para proyectos de alta complejidad.",
-    images: ["/images/hero-1-motorhome.jpg"],
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [OG_IMAGE],
   },
   robots: {
     index: true,
@@ -78,63 +79,76 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  alternates: {
-    canonical: "https://ictios-pro.vercel.app",
-  },
+  alternates: { canonical: SITE_URL },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 5,
-  themeColor: "#000000",
+  themeColor: "#0b2a45",
 };
 
+/** Datos estructurados (schema.org). No incluye coordenadas ni datos no publicados. */
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: "Ictios S.A. Consultora Ambiental",
-  url: "https://ictios-pro.vercel.app",
-  logo: "https://ictios-pro.vercel.app/images/hero-1-motorhome.jpg",
-  description:
-    "Consultora ambiental especializada en relevamiento de fauna acuática, estudios ictícolas, líneas de base y monitoreo de biodiversidad para proyectos de alta complejidad.",
+  "@type": ["LocalBusiness", "ProfessionalService"],
+  "@id": `${SITE_URL}/#organization`,
+  name: CONTACT_INFO.company,
+  legalName: "Ictios S.A.",
+  url: SITE_URL,
+  image: `${SITE_URL}${OG_IMAGE}`,
+  description: DESCRIPTION,
+  email: CONTACT_INFO.email,
+  telephone: CONTACT_INFO.phones.map((p) => p.tel),
   address: {
     "@type": "PostalAddress",
-    addressLocality: "San Rafael",
-    addressRegion: "Mendoza",
+    addressLocality: CONTACT_INFO.locality,
+    addressRegion: CONTACT_INFO.region,
     addressCountry: "AR",
   },
-  areaServed: "Argentina",
-  serviceType: [
-    "Consultoría Ambiental",
-    "Estudios Ictícolas",
-    "Relevamiento de Fauna Acuática",
-    "Estudios de Impacto Ambiental",
-    "Líneas de Base",
-    "Monitoreo de Biodiversidad",
-    "Rescate de Fauna",
-    "Estudios Batimétricos",
+  areaServed: { "@type": "Country", name: "Argentina" },
+  sameAs: [CONTACT_INFO.social.facebook, CONTACT_INFO.social.instagram],
+  knowsAbout: [
+    "Consultoría ambiental",
+    "Estudios ictícolas",
+    "Relevamiento de fauna acuática",
+    "Estudios de impacto ambiental",
+    "Líneas de base ambiental",
+    "Monitoreo de biodiversidad",
     "Limnología",
+    "Estudios batimétricos",
   ],
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
-      lang="es"
-      className={`${geistSans.variable} ${geistMono.variable} dark scroll-smooth`}
+      lang="es-AR"
+      className={`${inter.variable} ${jakarta.variable}`}
+      suppressHydrationWarning
     >
       <head>
+        {/* Habilita las animaciones de entrada sólo si hay JavaScript: sin JS todo el contenido es visible. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "document.documentElement.classList.add('js');",
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-screen bg-black text-zinc-100 antialiased selection:bg-white/20 selection:text-white">
+      <body className="min-h-screen antialiased">
+        <a
+          href="#contenido"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:font-semibold focus:text-brand-900 focus:shadow-lg"
+        >
+          Saltar al contenido
+        </a>
         {children}
       </body>
     </html>

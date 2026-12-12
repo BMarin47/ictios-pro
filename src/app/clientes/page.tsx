@@ -1,44 +1,39 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Navbar } from "@/components/Navbar";
-import { ClientsSection } from "@/components/ClientsSection";
-import { ContactSection } from "@/components/ContactSection";
-import { Footer } from "@/components/Footer";
 import { ArrowLeft } from "lucide-react";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
+import { WhatsAppFab } from "@/components/layout/WhatsAppFab";
+import { Clients } from "@/components/sections/Clients";
+import { Contact } from "@/components/sections/Contact";
+import { SITE_URL } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Nuestros Clientes",
+  title: "Nuestros clientes",
   description:
-    "Clientes corporativos de Ictios: Pampa Energía, AES Argentina, Barrick, Arcor, Central Puerto, UNCUYO e Irrigación. Consultoría ambiental y estudios ictícolas auditados en todo el país.",
-  alternates: {
-    canonical: "https://ictios-pro.vercel.app/clientes",
-  },
+    "Clientes de Ictios: Pampa Energía, AES Argentina, Barrick, Arcor, Central Puerto, UNCUYO e Irrigación. Consultoría ambiental y estudios ictícolas auditados en todo el país.",
+  alternates: { canonical: `${SITE_URL}/clientes` },
 };
 
 export default function ClientesPage() {
   return (
-    <div className="min-h-screen bg-black text-white selection:bg-white/20 selection:text-white flex flex-col">
+    <>
       <Navbar />
-
-      <main className="flex-1 pt-16 sm:pt-24">
-        {/* Top Breadcrumb Navigation */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-12 pt-4 sm:pt-8">
+      <main id="contenido" className="pt-[var(--header-h)]">
+        <div className="page-container pt-6">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-zinc-400 hover:text-white transition-colors py-2"
+            className="inline-flex min-h-11 items-center gap-2 text-[0.9375rem] font-semibold text-brand-700 hover:text-aqua-700"
           >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Volver a la Portada Principal</span>
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            Volver a la portada principal
           </Link>
         </div>
-
-        {/* Clients Main Content */}
-        <ClientsSection />
-
-        <ContactSection />
+        <Clients headingLevel="h1" />
+        <Contact />
       </main>
-
       <Footer />
-    </div>
+      <WhatsAppFab />
+    </>
   );
 }
