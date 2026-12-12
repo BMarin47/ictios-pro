@@ -20,10 +20,8 @@ export const FEATURED_CLIENT_LOGOS: ClientLogo[] = [
 ];
 
 /**
- * Listado oficial (22 clientes).
- * TODO(Ictios): Arcor, Barrick, EDERSA, UNCUYO, Aeropuertos Argentina 2000,
- * Minera Santa Cruz y la Municipalidad de San Rafael aparecen en el carrusel de
- * logos pero no en este listado. Confirmar si el listado debe incluirlos.
+ * Listado completo de clientes: los 22 del listado oficial más los clientes que
+ * sólo figuraban en el carrusel de logos (sin duplicados).
  */
 export const CLIENTS_LIST: string[] = [
   "Pampa Energía S.A. (Hidroeléctrica Diamante)",
@@ -48,4 +46,12 @@ export const CLIENTS_LIST: string[] = [
   "Coto de Pesca con Mosca «El Tigre»",
   "VECTOR S.A.",
   "Hidroeléctrica Pichi Picún Leufú",
+  "Municipalidad de San Rafael",
+  "Barrick (Minería Responsable)",
+  "Aeropuertos Argentina 2000",
+  "Arcor",
+  "Club de Pescadores San Rafael",
+  "EDERSA",
+  "Minera Santa Cruz",
+  "UNCUYO",
 ];

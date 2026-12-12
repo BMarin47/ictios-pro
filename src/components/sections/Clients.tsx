@@ -28,7 +28,7 @@ export function Clients({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" })
                 Nómina oficial de empresas energéticas, organismos públicos y consultoras.
               </p>
             </div>
-            <p className="badge">{CLIENTS_LIST.length} clientes oficiales</p>
+            <p className="badge">{CLIENTS_LIST.length} clientes</p>
           </div>
 
           <ol className="mt-6 gap-x-10 md:columns-2 lg:columns-3">

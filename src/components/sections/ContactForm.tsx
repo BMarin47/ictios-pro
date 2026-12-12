@@ -15,7 +15,7 @@ interface FormValues {
 }
 type FieldName = keyof FormValues;
 type Errors = Partial<Record<FieldName, string>>;
-type Status = "idle" | "sending" | "success" | "error";
+type Status = "idle" | "sending" | "sent" | "mailto" | "error";
 
 const INITIAL: FormValues = {
   nombre: "",
@@ -40,13 +40,25 @@ function validate(v: FormValues): Errors {
 }
 
 /**
- * Entrega de la consulta.
- * TODO(Ictios): el sitio no tiene un servicio de envío de correos. Hasta que
- * se conecte uno (Resend, Formspree, endpoint propio…) la consulta se arma en
- * el programa de correo de la persona con el mensaje ya redactado. Para pasar
- * a un envío real basta reemplazar el cuerpo de esta función por un fetch().
+ * Entrega de la consulta. Primero intenta el envío por Formspree a través de
+ * /api/contacto (activo cuando existe la variable de entorno FORMSPREE_URL en
+ * el servidor). Si no está configurada, arma el mensaje en el programa de
+ * correo de la persona (mailto).
  */
-async function deliver(v: FormValues): Promise<void> {
+async function deliver(v: FormValues): Promise<"sent" | "mailto"> {
+  let res: Response | null = null;
+  try {
+    res = await fetch("/api/contacto", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(v),
+    });
+  } catch {
+    res = null; // sin conexión con el servidor: se usa el correo
+  }
+  if (res?.ok) return "sent";
+  if (res && res.status !== 501) throw new Error("No se pudo enviar");
+
   const subject = `Solicitud de presupuesto: ${v.servicio}`;
   const body = [
     `Nombre: ${v.nombre.trim()}`,
@@ -59,6 +71,7 @@ async function deliver(v: FormValues): Promise<void> {
     v.mensaje.trim(),
   ].join("\n");
   window.location.href = `mailto:${CONTACT_INFO.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  return "mailto";
 }
 
 export function ContactForm() {
@@ -88,14 +101,30 @@ export function ContactForm() {
     }
     setStatus("sending");
     try {
-      await deliver(values);
-      setStatus("success");
+      setStatus(await deliver(values));
     } catch {
       setStatus("error");
     }
   }
 
-  if (status === "success") {
+  if (status === "sent") {
+    return (
+      <div role="status" className="flex flex-col items-start gap-4 py-4">
+        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-ok-bg text-ok">
+          <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
+        </span>
+        <h3 className="font-display text-2xl font-bold text-brand-900">Consulta enviada</h3>
+        <p className="leading-relaxed text-muted">
+          Recibimos su consulta y nos pondremos en contacto a la brevedad.
+        </p>
+        <button type="button" className="btn btn-secondary" onClick={() => setStatus("idle")}>
+          Enviar otra consulta
+        </button>
+      </div>
+    );
+  }
+
+  if (status === "mailto") {
     return (
       <div role="status" className="flex flex-col items-start gap-4 py-4">
         <span className="flex h-12 w-12 items-center justify-center rounded-full bg-ok-bg text-ok">

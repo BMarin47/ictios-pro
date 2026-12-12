@@ -39,8 +39,6 @@ export const CERTIFICATIONS: Certification[] = [
   {
     id: "iso-14001",
     entity: "Norma ISO 14001",
-    // TODO(Ictios): el texto original cita «ISO 14001/96» (versión de 1996, ya
-    // reemplazada). Confirmar si corresponde actualizar la referencia.
     text: "Posee conocimientos y aplicación certificada en «Sistemas de Gestión Ambiental» (ISO 14001/96).",
     level: "norma",
   },

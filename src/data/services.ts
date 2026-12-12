@@ -8,9 +8,8 @@ export interface Service {
   imageAlt: string;
 }
 
-// TODO(Ictios): en el sitio anterior las fotos estaban asignadas a otro servicio
-// (p. ej. la ecosonda figuraba en Ictiología y el pez marcado en Batimetría).
-// Se reasignaron a lo que ilustran; confirmar o revertir.
+// Cada servicio conserva la fotografía que tenía en el sitio original. Los textos
+// alternativos describen lo que realmente muestra cada imagen.
 export const SERVICES: Service[] = [
   {
     id: "calidad-agua",
@@ -24,8 +23,8 @@ export const SERVICES: Service[] = [
       "Evaluación continua de Oxígeno Disuelto, pH, Temperatura y Conductividad",
       "Transparencia óptica con disco de Secchi y turbidez",
     ],
-    image: "/images/services/servicio2.jpg",
-    imageAlt: "Análisis de una muestra de laboratorio bajo lupa estereoscópica",
+    image: "/images/services/servicio1.jpg",
+    imageAlt: "Dos integrantes del equipo en una lancha, con un instrumento topográfico, relevando un embalse",
   },
   {
     id: "impacto-ambiental",
@@ -39,8 +38,8 @@ export const SERVICES: Service[] = [
       "Monitoreos de vegetación acuática, flora y rescate de fauna silvestre",
       "Emisión de dictámenes técnicos y peritajes ante organismos de control",
     ],
-    image: "/images/services/servicio1.jpg",
-    imageAlt: "Dos integrantes del equipo en una lancha, con un instrumento topográfico, relevando un embalse",
+    image: "/images/services/servicio2.jpg",
+    imageAlt: "Análisis de una muestra de laboratorio bajo lupa estereoscópica",
   },
   {
     id: "ictiofauna",
@@ -54,8 +53,8 @@ export const SERVICES: Service[] = [
       "Seguimiento de madurez sexual, ictiómetros y lectura de escamas",
       "Pistolas marcadoras Floy Tag para estudios de desplazamiento y migración",
     ],
-    image: "/images/services/servicio4.jpg",
-    imageAlt: "Trucha con marca de seguimiento sostenida a flor de agua",
+    image: "/images/services/servicio3.jpg",
+    imageAlt: "Ecosonda Garmin Fishfinder y GPS instalados en el tablero de una embarcación",
   },
   {
     id: "batimetria",
@@ -69,8 +68,8 @@ export const SERVICES: Service[] = [
       "Modelado de curvas de colmatación y capacidad de embalses",
       "Determinación de sedimentación y dinámica hidrodinámica",
     ],
-    image: "/images/services/servicio3.jpg",
-    imageAlt: "Ecosonda Garmin Fishfinder y GPS instalados en el tablero de una embarcación",
+    image: "/images/services/servicio4.jpg",
+    imageAlt: "Trucha con marca de seguimiento sostenida a flor de agua",
   },
 ];
 
