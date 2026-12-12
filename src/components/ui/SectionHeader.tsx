@@ -7,6 +7,8 @@ interface SectionHeaderProps {
   lead?: string;
   align?: "left" | "center";
   headingId?: string;
+  /** nivel de encabezado; h1 sólo en páginas internas sin otro h1 */
+  as?: "h1" | "h2";
   className?: string;
 }
 
@@ -16,6 +18,7 @@ export function SectionHeader({
   lead,
   align = "left",
   headingId,
+  as: Heading = "h2",
   className,
 }: SectionHeaderProps) {
   return (
@@ -27,9 +30,9 @@ export function SectionHeader({
       )}
     >
       <p className={cn("eyebrow", align === "center" && "justify-center")}>{eyebrow}</p>
-      <h2 id={headingId} className="section-title mt-3">
+      <Heading id={headingId} className="section-title mt-3">
         {title}
-      </h2>
+      </Heading>
       {lead && <p className="section-lead mt-4">{lead}</p>}
     </Reveal>
   );
