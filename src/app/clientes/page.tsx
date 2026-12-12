@@ -8,11 +8,29 @@ import { Clients } from "@/components/sections/Clients";
 import { Contact } from "@/components/sections/Contact";
 import { SITE_URL } from "@/data/site";
 
+const CLIENTS_TITLE = "Clientes y antecedentes de consultoría ambiental";
+const CLIENTS_DESCRIPTION =
+  "Empresas energéticas, organismos públicos y consultoras que confían en Ictios S.A.: Pampa Energía, AES Argentina, Barrick, Arcor, Central Puerto, UNCUYO e Irrigación, entre otros.";
+
 export const metadata: Metadata = {
-  title: "Nuestros clientes",
-  description:
-    "Clientes de Ictios: Pampa Energía, AES Argentina, Barrick, Arcor, Central Puerto, UNCUYO e Irrigación. Consultoría ambiental y estudios ictícolas auditados en todo el país.",
-  alternates: { canonical: `${SITE_URL}/clientes` },
+  title: CLIENTS_TITLE,
+  description: CLIENTS_DESCRIPTION,
+  alternates: { canonical: "/clientes" },
+  openGraph: {
+    type: "website",
+    locale: "es_AR",
+    url: `${SITE_URL}/clientes`,
+    siteName: "Ictios S.A. Consultora Ambiental",
+    title: `${CLIENTS_TITLE} | Ictios S.A.`,
+    description: CLIENTS_DESCRIPTION,
+    images: [{ url: "/og", width: 1200, height: 630, alt: "Ictios S.A. Consultora Ambiental, San Rafael, Mendoza" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${CLIENTS_TITLE} | Ictios S.A.`,
+    description: CLIENTS_DESCRIPTION,
+    images: ["/og"],
+  },
 };
 
 export default function ClientesPage() {

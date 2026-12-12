@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { CONTACT_INFO, SITE_URL } from "@/data/site";
+import { SERVICES } from "@/data/services";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -15,16 +16,18 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const TITLE = "Ictios | Consultoría Ambiental y Estudios Ictícolas";
+const TITLE = "Ictios S.A. | Consultora ambiental y estudios ictícolas en San Rafael, Mendoza";
 const DESCRIPTION =
-  "Consultora ambiental de San Rafael, Mendoza, especializada en relevamiento de fauna acuática, estudios ictícolas, líneas de base, monitoreo de biodiversidad y batimetrías para proyectos de alta complejidad.";
-const OG_IMAGE = "/images/hero-1-motorhome.jpg";
+  "Consultora ambiental de San Rafael, Mendoza: estudios ictícolas, relevamiento de fauna acuática, líneas de base ambiental, monitoreo de biodiversidad y batimetrías.";
+/** Imagen 1200×630 generada en /og (ver src/app/og/route.tsx). */
+const OG_IMAGE = "/og";
+const OG_ALT = "Ictios S.A. Consultora Ambiental, San Rafael, Mendoza";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: TITLE,
-    template: "%s | Ictios",
+    template: "%s | Ictios S.A.",
   },
   description: DESCRIPTION,
   keywords: [
@@ -56,9 +59,9 @@ export const metadata: Metadata = {
     images: [
       {
         url: OG_IMAGE,
-        width: 1024,
-        height: 424,
-        alt: "Motorhome y embarcación de Ictios junto a un embalse",
+        width: 1200,
+        height: 630,
+        alt: OG_ALT,
       },
     ],
   },
@@ -66,7 +69,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: [OG_IMAGE],
+    images: [{ url: OG_IMAGE, alt: OG_ALT }],
   },
   robots: {
     index: true,
@@ -79,7 +82,9 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  alternates: { canonical: SITE_URL },
+  alternates: { canonical: "/" },
+  // Código de verificación de Google Search Console (variable de entorno en Vercel).
+  verification: { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION },
 };
 
 export const viewport: Viewport = {
@@ -88,35 +93,51 @@ export const viewport: Viewport = {
   themeColor: "#0b2a45",
 };
 
-/** Datos estructurados (schema.org). No incluye coordenadas ni datos no publicados. */
+/** Datos estructurados (schema.org). Solo incluye datos publicados en la web; sin coordenadas. */
+const ORG_ID = `${SITE_URL}/#organization`;
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": ["LocalBusiness", "ProfessionalService"],
-  "@id": `${SITE_URL}/#organization`,
-  name: CONTACT_INFO.company,
-  legalName: "Ictios S.A.",
-  url: SITE_URL,
-  image: `${SITE_URL}${OG_IMAGE}`,
-  description: DESCRIPTION,
-  email: CONTACT_INFO.email,
-  telephone: CONTACT_INFO.phones.map((p) => p.tel),
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: CONTACT_INFO.locality,
-    addressRegion: CONTACT_INFO.region,
-    addressCountry: "AR",
-  },
-  areaServed: { "@type": "Country", name: "Argentina" },
-  sameAs: [CONTACT_INFO.social.facebook, CONTACT_INFO.social.instagram],
-  knowsAbout: [
-    "Consultoría ambiental",
-    "Estudios ictícolas",
-    "Relevamiento de fauna acuática",
-    "Estudios de impacto ambiental",
-    "Líneas de base ambiental",
-    "Monitoreo de biodiversidad",
-    "Limnología",
-    "Estudios batimétricos",
+  "@graph": [
+    {
+      "@type": ["Organization", "LocalBusiness", "ProfessionalService"],
+      "@id": ORG_ID,
+      name: CONTACT_INFO.company,
+      legalName: "Ictios S.A.",
+      url: SITE_URL,
+      logo: `${SITE_URL}/icon`,
+      image: `${SITE_URL}${OG_IMAGE}`,
+      description: DESCRIPTION,
+      email: CONTACT_INFO.email,
+      telephone: CONTACT_INFO.phones.map((p) => p.tel),
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: CONTACT_INFO.locality,
+        addressRegion: CONTACT_INFO.region,
+        addressCountry: "AR",
+      },
+      areaServed: { "@type": "Country", name: "Argentina" },
+      sameAs: [CONTACT_INFO.social.facebook, CONTACT_INFO.social.instagram],
+      knowsAbout: [
+        "Consultoría ambiental",
+        "Estudios ictícolas",
+        "Relevamiento de fauna acuática",
+        "Estudios de impacto ambiental",
+        "Líneas de base ambiental",
+        "Monitoreo de biodiversidad",
+        "Limnología",
+        "Estudios batimétricos",
+      ],
+    },
+    ...SERVICES.map((service) => ({
+      "@type": "Service",
+      "@id": `${SITE_URL}/#servicio-${service.id}`,
+      name: service.title,
+      serviceType: service.category,
+      description: service.description,
+      provider: { "@id": ORG_ID },
+      areaServed: { "@type": "Country", name: "Argentina" },
+      url: `${SITE_URL}/#servicios`,
+    })),
   ],
 };
 

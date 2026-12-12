@@ -87,7 +87,7 @@ export function Hero() {
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white [text-shadow:0_1px_6px_rgba(0,0,0,0.6)]">{WHY_US_INTRO}</p>
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <a href="#contacto" className="btn btn-primary !bg-aqua-600 hover:!bg-aqua-700 sm:min-w-[13rem]">
+          <a href="#contacto" className="btn btn-primary sm:min-w-[13rem]">
             Solicitar presupuesto
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </a>
