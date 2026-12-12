@@ -65,9 +65,10 @@ export function Hero() {
           />
         ))}
         {/* Overlay azul profundo: garantiza contraste AA del texto sobre cualquier foto */}
+        <div className="absolute inset-0 bg-[rgba(8,20,35,0.25)] md:hidden" />
         <div className="absolute inset-0 bg-gradient-to-t from-brand-950/70 via-transparent to-transparent md:hidden" />
-        <div className="absolute inset-0 hidden bg-gradient-to-r from-brand-950/95 via-brand-950/80 to-brand-950/35 md:block" />
-        <div className="absolute inset-0 hidden bg-gradient-to-t from-brand-950/90 via-transparent to-brand-950/40 md:block" />
+        <div className="absolute inset-0 hidden bg-[linear-gradient(to_right,rgba(8,20,35,0.88)_0%,rgba(8,20,35,0.78)_45%,rgba(8,20,35,0.35)_100%)] md:block" />
+        <div className="absolute inset-0 hidden bg-gradient-to-t from-[rgba(8,20,35,0.6)] via-transparent to-transparent md:block" />
       </div>
 
       <div className="page-container flex flex-col justify-center pt-8 pb-12 md:min-h-[44rem] md:pt-[calc(var(--header-h)+3rem)] md:pb-16">
@@ -75,22 +76,22 @@ export function Hero() {
 
         <h1
           id="hero-title"
-          className="mt-5 max-w-3xl font-display text-[2.5rem] font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl"
+          className="mt-5 max-w-3xl font-display text-[2.5rem] text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.55)] font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl"
         >
           ICTIOS
-          <span className="mt-3 block text-[1.375rem] font-semibold leading-snug tracking-normal text-aqua-300 sm:text-3xl lg:text-4xl">
+          <span className="mt-3 block text-[1.375rem] font-semibold leading-snug tracking-normal text-aqua-100 [text-shadow:0_1px_8px_rgba(0,0,0,0.6)] sm:text-3xl lg:text-4xl">
             Consultoría Ambiental &bull; Estudios Ictícolas
           </span>
         </h1>
 
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-brand-100">{WHY_US_INTRO}</p>
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white [text-shadow:0_1px_6px_rgba(0,0,0,0.6)]">{WHY_US_INTRO}</p>
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <a href="#contacto" className="btn btn-primary !bg-aqua-600 hover:!bg-aqua-700 sm:min-w-[13rem]">
             Solicitar presupuesto
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </a>
-          <a href="#servicios" className="btn btn-secondary btn-on-dark sm:min-w-[11rem]">
+          <a href="#servicios" className="btn btn-secondary btn-on-dark !border-white !bg-[rgba(8,20,35,0.55)] !text-white backdrop-blur-sm hover:!bg-white hover:!text-brand-900 sm:min-w-[11rem]">
             Ver servicios
           </a>
         </div>
